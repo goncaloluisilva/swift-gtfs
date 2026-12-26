@@ -1,30 +1,28 @@
-// swift-tools-version:5.4
+// swift-tools-version: 6.4
+
 import PackageDescription
 
 let package = Package(
-    name: "GTFS",
+    name: "swift-gtfs",
     products: [
         .library(
-            name: "GTFS",
-            targets: ["GTFS"]
-        ),
+            name: "SwiftGTFS",
+            targets: ["SwiftGTFS"]
+        )
     ],
     dependencies: [
-        // Dependencies declare other packages that this package depends on.
-        .package(
-            name: "SwiftProtobuf",
-            url: "https://github.com/apple/swift-protobuf.git",
-            .upToNextMajor(from: .init(1, 18, 0))
-        )
+        .package(url: "https://github.com/apple/swift-protobuf.git", from: "1.44.0")
     ],
     targets: [
         .target(
-            name: "GTFS",
+            name: "SwiftGTFS",
             dependencies: [
-                "SwiftProtobuf"
-        ]),
+                .product(name: "SwiftProtobuf", package: "swift-protobuf")
+            ]
+        ),
         .testTarget(
-            name: "GTFSTests",
-            dependencies: ["GTFS"]),
+            name: "SwiftGTFSTests",
+            dependencies: ["SwiftGTFS"]
+        ),
     ]
 )

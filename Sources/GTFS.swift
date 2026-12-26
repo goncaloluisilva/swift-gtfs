@@ -18,17 +18,17 @@ public class GTFS {
     public let feedInformation: [FeedInfo]?
     public let translations: [Translation]?
     public let attributions: [Attribution]?
-    
+
     public init(path: String) throws {
         let url = URL(fileURLWithPath: path)
-        
+
         /// Required
         self.agencies = try initializeFile(url.appendingPathComponent("agency.txt"))
         self.stops = try initializeFile(url.appendingPathComponent("stops.txt"))
         self.routes = try initializeFile(url.appendingPathComponent("routes.txt"))
         self.trips = try initializeFile(url.appendingPathComponent("trips.txt"))
         self.stopTimes = try initializeFile(url.appendingPathComponent("stop_times.txt"))
-        
+
         /// Conditionally required and optional
         self.calendar = initializeOptionalFile(url.appendingPathComponent("calendar.txt"))
         self.calendarDates = initializeOptionalFile(url.appendingPathComponent("calendar_dates.txt"))
@@ -47,7 +47,7 @@ public class GTFS {
 
 func initializeFile<T: FromCSVLine>(_ path: URL) throws -> [T] {
     let reader = try CSVReader(path: path)
-    
+
     return reader.map { line -> T in
         T(line: line)
     }
@@ -55,7 +55,7 @@ func initializeFile<T: FromCSVLine>(_ path: URL) throws -> [T] {
 
 func initializeOptionalFile<T: FromCSVLine>(_ path: URL) -> [T]? {
     let reader = try? CSVReader(path: path)
-    
+
     return reader.map { reader -> [T] in
         reader.map { line -> T in
             T(line: line)
