@@ -1,24 +1,25 @@
 import Foundation
 
-class CSVReader {
-    let reader: StreamReader
-    let header: [String]
+public enum CSVReader {
+    /// Reads and parses a whole CSV file off the caller's actor.
+    @concurrent
+    public static func read<T: FromCSVLine>(_ url: URL) async throws -> [T] {
+        var index: [String: Int]?
+        var result: [T] = []
 
-    init(path: URL) throws {
-        guard let reader = StreamReader(path: path) else {
-            throw CSVError.unableToCreateReader
+        for try await line in url.lines {
+            if let index {
+                result.append(T(line: CSVLine(header: index, values: line.splitAndClean())))
+            } else {
+                let names = line.splitAndClean()
+                index = Dictionary(
+                    names.enumerated().map { ($0.element, $0.offset) },
+                    uniquingKeysWith: { first, _ in first }
+                )
+            }
         }
 
-        self.reader = reader
-
-        guard let line = self.reader.nextLine() else {
-            throw CSVError.emptyFile
-        }
-
-        header = line.splitAndClean()
-    }
-
-    deinit {
-        self.reader.close()
+        guard index != nil else { throw CSVError.emptyFile }
+        return result
     }
 }

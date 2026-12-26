@@ -1,4 +1,4 @@
-public enum ServiceAvailable: Int, Codable {
+public enum ServiceAvailable: Int, Codable, Sendable {
     case notAvailableForAll = 0
     case availableForAll = 1
 

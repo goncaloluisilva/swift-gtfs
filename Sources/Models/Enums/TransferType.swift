@@ -1,4 +1,4 @@
-public enum TransferType: Int, Codable {
+public enum TransferType: Int, Codable, Sendable {
     case recommendedTransferPoint = 0
     case timeTransferPoint = 1
     case minimumTimeTransfer = 2

@@ -1,4 +1,4 @@
-public enum Direction: Int, Codable {
+public enum Direction: Int, Codable, Sendable {
     case travelInOneDirection = 0
     case travelInOppositeDirection = 1
 

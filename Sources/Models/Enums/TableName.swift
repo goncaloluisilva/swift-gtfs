@@ -1,4 +1,4 @@
-public enum TableName: String, Codable {
+public enum TableName: String, Codable, Sendable {
     case agency
     case stops
     case routes

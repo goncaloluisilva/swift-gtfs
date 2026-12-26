@@ -1,4 +1,4 @@
-public enum WheelchairAccessible: Int, Codable {
+public enum WheelchairAccessible: Int, Codable, Sendable {
     case noInformation = 0
     case wheelchairAccessible = 1
     case notWheelchairAccessible = 2

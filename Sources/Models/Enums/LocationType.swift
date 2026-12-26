@@ -1,4 +1,4 @@
-public enum LocationType: Int, Codable {
+public enum LocationType: Int, Codable, Sendable {
     case stop = 0
     case station = 1
     case entranceOrExit = 2

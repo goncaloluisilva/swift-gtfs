@@ -1,16 +1,25 @@
-public struct CSVLine {
-    public let keys: [String]
+public struct CSVLine: Sendable {
+    public let header: [String: Int]
     public let values: [String]
 
-    public var dict: [String: String] {
-        Dictionary(uniqueKeysWithValues: zip(keys, values))
+    public init(header: [String: Int], values: [String]) {
+        self.header = header
+        self.values = values
     }
 
     public subscript(key: String) -> String? {
-        guard let index = keys.firstIndex(of: key) else {
-            return nil
-        }
+        guard let i = header[key], i < values.count else { return nil }
+        return values[i]
+    }
 
-        return values[index]
+    public var keys: [String] {
+        header.sorted { $0.value < $1.value }.map(\.key)
+    }
+
+    public var dict: [String: String] {
+        Dictionary(
+            header.compactMap { key, i in i < values.count ? (key, values[i]) : nil },
+            uniquingKeysWith: { first, _ in first }
+        )
     }
 }

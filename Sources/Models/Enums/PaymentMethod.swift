@@ -1,4 +1,4 @@
-public enum PaymentMethod: Int, Codable {
+public enum PaymentMethod: Int, Codable, Sendable {
     case farePaidOnBoard = 0
     case fareMustBePaidBeforeBoarding = 1
 

@@ -1,4 +1,4 @@
-public enum RouteType: Int, Codable {
+public enum RouteType: Int, Codable, Sendable {
     case tramStreetcaseOrLightRail = 0
     case subwayOrMetro = 1
     case rail = 2

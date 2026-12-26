@@ -1,4 +1,4 @@
-public enum TransfersAllowed: Int, Codable {
+public enum TransfersAllowed: Int, Codable, Sendable {
     case noTransfers = 0
     case oneTransfer = 1
     case twoTransfers = 2

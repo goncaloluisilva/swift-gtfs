@@ -1,4 +1,4 @@
-public enum BikesAllowed: Int, Codable {
+public enum BikesAllowed: Int, Codable, Sendable {
     case noBikeInformation = 0
     case atleastOneBicycle = 1
     case noBicyclesAllowed = 2

@@ -1,13 +1,13 @@
-public enum DropOffType: Int, Codable {
+public enum PickupType: Int, Codable, Sendable {
     case regularlyScheduled = 0
-    case noDropOffAvailable = 1
-    case phoneAgencyForDropOff = 2
+    case noPickupAvailable = 1
+    case phoneAgencyForPickup = 2
     case coordinateWithDriver = 3
 
-    static func from(_ string: String?) -> DropOffType? {
+    static func from(_ string: String?) -> PickupType? {
         if let string = string {
             if let int = Int(string) {
-                return DropOffType(rawValue: int) ?? .regularlyScheduled
+                return PickupType(rawValue: int) ?? .regularlyScheduled
 
             } else {
                 return .regularlyScheduled

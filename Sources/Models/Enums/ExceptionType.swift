@@ -1,4 +1,4 @@
-public enum ExceptionType: Int, Codable {
+public enum ExceptionType: Int, Codable, Sendable {
     case serviceAdded = 1
     case serviceRemoved = 2
 

@@ -1,4 +1,4 @@
-public enum PathwayMode: Int, Codable {
+public enum PathwayMode: Int, Codable, Sendable {
     case walkway = 1
     case stairs = 2
     case movingSidewalkOrTravelator = 3

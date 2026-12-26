@@ -1,4 +1,4 @@
-public enum Timepoint: Int, Codable {
+public enum Timepoint: Int, Codable, Sendable {
     case approximate = 0
     case exact = 1
 

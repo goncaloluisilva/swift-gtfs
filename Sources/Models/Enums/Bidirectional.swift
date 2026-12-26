@@ -1,4 +1,4 @@
-public enum Bidirectional: Int, Codable {
+public enum Bidirectional: Int, Codable, Sendable {
     case unidirectional = 0
     case bidirectional = 1
 

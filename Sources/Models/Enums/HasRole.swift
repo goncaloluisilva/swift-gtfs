@@ -1,4 +1,4 @@
-public enum HasRole: Int, Codable {
+public enum HasRole: Int, Codable, Sendable {
     case organizationDoesNotHaveRole = 0
     case organizationDoesHaveRole = 1
 

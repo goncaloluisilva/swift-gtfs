@@ -1,4 +1,4 @@
-public enum ExactTimes: Int, Codable {
+public enum ExactTimes: Int, Codable, Sendable {
     case frequencyBasedTrips = 0
     case scheduleBasedTrips = 1
 

@@ -1,6 +1,6 @@
 import Foundation
 
-public class GTFS {
+public final class GTFS: Sendable {
     public let agencies: [Agency]
     public let stops: [Stop]
     public let routes: [Route]
@@ -19,46 +19,48 @@ public class GTFS {
     public let translations: [Translation]?
     public let attributions: [Attribution]?
 
-    public init(path: String) throws {
-        let url = URL(fileURLWithPath: path)
+    public init(path: String) async throws {
+        let base = URL(fileURLWithPath: path)
+        func file(_ name: String) -> URL { base.appendingPathComponent(name) }
 
-        /// Required
-        self.agencies = try initializeFile(url.appendingPathComponent("agency.txt"))
-        self.stops = try initializeFile(url.appendingPathComponent("stops.txt"))
-        self.routes = try initializeFile(url.appendingPathComponent("routes.txt"))
-        self.trips = try initializeFile(url.appendingPathComponent("trips.txt"))
-        self.stopTimes = try initializeFile(url.appendingPathComponent("stop_times.txt"))
+        // Required
+        async let agencies: [Agency] = CSVReader.read(file("agency.txt"))
+        async let stops: [Stop] = CSVReader.read(file("stops.txt"))
+        async let routes: [Route] = CSVReader.read(file("routes.txt"))
+        async let trips: [Trip] = CSVReader.read(file("trips.txt"))
+        async let stopTimes: [StopTime] = CSVReader.read(file("stop_times.txt"))
 
-        /// Conditionally required and optional
-        self.calendar = initializeOptionalFile(url.appendingPathComponent("calendar.txt"))
-        self.calendarDates = initializeOptionalFile(url.appendingPathComponent("calendar_dates.txt"))
-        self.fareAttributes = initializeOptionalFile(url.appendingPathComponent("fare_attributes.txt"))
-        self.fareRules = initializeOptionalFile(url.appendingPathComponent("fare_rules.txt"))
-        self.shapes = initializeOptionalFile(url.appendingPathComponent("shapes.txt"))
-        self.frequencies = initializeOptionalFile(url.appendingPathComponent("frequencies.txt"))
-        self.transfers = initializeOptionalFile(url.appendingPathComponent("transfers.txt"))
-        self.pathways = initializeOptionalFile(url.appendingPathComponent("pathways.txt"))
-        self.levels = initializeOptionalFile(url.appendingPathComponent("levels.txt"))
-        self.feedInformation = initializeOptionalFile(url.appendingPathComponent("feed_info.txt"))
-        self.translations = initializeOptionalFile(url.appendingPathComponent("translations.txt"))
-        self.attributions = initializeOptionalFile(url.appendingPathComponent("attributions.txt"))
-    }
-}
+        // Conditionally required and optional
+        async let calendar: [GTFSCalendar]? = try? CSVReader.read(file("calendar.txt"))
+        async let calendarDates: [CalendarDate]? = try? CSVReader.read(file("calendar_dates.txt"))
+        async let fareAttributes: [FareAttribute]? = try? CSVReader.read(file("fare_attributes.txt"))
+        async let fareRules: [FareRule]? = try? CSVReader.read(file("fare_rules.txt"))
+        async let shapes: [Shape]? = try? CSVReader.read(file("shapes.txt"))
+        async let frequencies: [Frequency]? = try? CSVReader.read(file("frequencies.txt"))
+        async let transfers: [Transfer]? = try? CSVReader.read(file("transfers.txt"))
+        async let pathways: [Pathway]? = try? CSVReader.read(file("pathways.txt"))
+        async let levels: [Level]? = try? CSVReader.read(file("levels.txt"))
+        async let feedInformation: [FeedInfo]? = try? CSVReader.read(file("feed_info.txt"))
+        async let translations: [Translation]? = try? CSVReader.read(file("translations.txt"))
+        async let attributions: [Attribution]? = try? CSVReader.read(file("attributions.txt"))
 
-func initializeFile<T: FromCSVLine>(_ path: URL) throws -> [T] {
-    let reader = try CSVReader(path: path)
+        self.agencies = try await agencies
+        self.stops = try await stops
+        self.routes = try await routes
+        self.trips = try await trips
+        self.stopTimes = try await stopTimes
 
-    return reader.map { line -> T in
-        T(line: line)
-    }
-}
-
-func initializeOptionalFile<T: FromCSVLine>(_ path: URL) -> [T]? {
-    let reader = try? CSVReader(path: path)
-
-    return reader.map { reader -> [T] in
-        reader.map { line -> T in
-            T(line: line)
-        }
+        self.calendar = await calendar
+        self.calendarDates = await calendarDates
+        self.fareAttributes = await fareAttributes
+        self.fareRules = await fareRules
+        self.shapes = await shapes
+        self.frequencies = await frequencies
+        self.transfers = await transfers
+        self.pathways = await pathways
+        self.levels = await levels
+        self.feedInformation = await feedInformation
+        self.translations = await translations
+        self.attributions = await attributions
     }
 }
